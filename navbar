@@ -1,0 +1,67 @@
+"use client";
+import React,{useState,useEffect} from 'react'
+import { useRouter } from 'next/navigation';
+import { usePathname } from 'next/navigation';
+import { FaUserCircle } from "react-icons/fa";
+import { motion } from 'framer-motion';
+import { GiHamburgerMenu } from "react-icons/gi";
+import { IoIosClose } from "react-icons/io";
+import "../_css/home/Navbar.css";
+
+import Link from 'next/link';
+const links=[
+    {name:"Home",href:"/"},
+    {name:"Browse Menu",href:"/menu"},
+    // {name:"special offers", href:"/special"},
+    {name:"Restaurants", href:"/restaurants"},
+    {name:"Track Order",href:"/track"}
+
+
+]
+export default function Navbar() {
+    const [menuOpen,setMenuOpen]=useState(false);
+    console.log(menuOpen)
+    const pathName=usePathname();
+    const router=useRouter();
+    
+  return (
+    <>
+    
+    
+      <header className=' fixed top-0  left-0  w-full p-6 navbar-section flex items-start md:items-center z-10'>
+        <nav className='flex flex-col gap-3  md:flex-row justify-center  flex-1 gap-2 md:items-center '>
+        <h3 className='font-bold text-[25px] md:text-[18px] lg:text-[25px] md:self-center cursor-pointer' onClick={()=>router.push("/")}>HamroKhaja</h3>
+        <ul className={`flex flex-col items-center ${menuOpen?"flex":"hidden md:flex"}   md:items-start  md:flex-row   flex-1  justify-center gap-3 `}>
+         {links.map(item=>{
+            let isActive=pathName===item.href
+             return (
+                <li key={item.name} className={`text-bold list-item p-2 rounded ${isActive?" text-white bg-indigo-700 ":"hover:text-blue-600 hover:bg-stone-200 "}`}>
+                    <Link href={item.href}>{item.name}</Link>
+                </li>
+             )
+         })}
+        </ul>
+        <motion.div
+         onClick={()=>router.push("/login")}
+         whileHover={{opacity:0.9,x:4}} className={`flex items-center justify-center ${menuOpen?"flex" :"hidden md:flex"} rounded gap-2 p-2 bg-indigo-700 btn-wrapper `}>
+        <FaUserCircle color='white' />
+        <button className='text-bold text-white cursor-pointer'>Login/Signup</button>
+        
+        </motion.div>
+        </nav>
+         {/* hamburger for mobile end */}
+         <motion.div
+         onClick={()=>setMenuOpen(e=>!e)}
+         whileHover={{opacity:0.9,x:4}} className={` md:hidden  flex items-center justify-center  rounded gap-2 ${menuOpen?"p-2":"p-3"} bg-indigo-700 btn-wrapper text-start`}>
+        
+        <button className={`text-bold text-white ${menuOpen ?"hidden":"block"}`}><GiHamburgerMenu/></button>
+        <button className={`text-bold text-white ${menuOpen ?"block":"hidden"}`}><IoIosClose size={30}/></button>
+        
+        </motion.div>
+       
+    </header>
+     <div className="h-20 md:h-[86px]" aria-hidden="true" />
+    </>
+  )
+}
+
